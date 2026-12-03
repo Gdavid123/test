@@ -1,0 +1,16 @@
+name: Notify project checks
+on:
+  pull_request_target:
+    types: [opened, reopened, synchronize, closed]
+    branches: [main]
+  push:
+    branches: [main]
+permissions: {}
+jobs:
+  notify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Request validation in testflow
+        env:
+          GH_TOKEN: ${{ secrets.TESTFLOW_DISPATCH_TOKEN }}
+        run: gh workflow run quality.yml --repo Gdavid123/testflow --ref main
