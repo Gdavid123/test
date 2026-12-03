@@ -10,3 +10,9 @@ class SequenceTests(unittest.TestCase):
             cancel(order, refunds)
         self.assertEqual(order["status"], "paid")
         self.assertEqual(refunds, [])
+
+    def test_rejection_preserves_previous_refunds(self):
+        refunds = [12]
+        with self.assertRaises(ValueError):
+            cancel({"status": "paid", "amount": -1}, refunds)
+        self.assertEqual(refunds, [12])
