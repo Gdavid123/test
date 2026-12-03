@@ -1,10 +1,10 @@
 name: Notify project checks
 on:
   pull_request:
-    types: [opened, reopened, closed]
+    types: [opened, reopened, synchronize, closed]
     branches: [main]
   push:
-    branches: [main, 'cases/**']
+    branches: [main]
 permissions: {}
 jobs:
   notify:
